@@ -10,7 +10,7 @@
   },
   "dependencies": {
     "@hono/node-server": "^2.0.0",
-    "hono": "^4.10.0",
+    "hono": "^5.0.0",
     "openid-client": "^6.8.0"
   },
   "devDependencies": {
