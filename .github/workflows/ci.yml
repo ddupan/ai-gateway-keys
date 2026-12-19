@@ -39,7 +39,7 @@ jobs:
       id-token: write   # GitHub OIDC token, one half of the exchange's proof
     env:
       # Flux tracks the digest behind :latest (homelab-infra platform/flux-image-automation).
-      IMAGE: zot-push.lab.ddupan.top/panxiao81/ai-gateway-keys:latest
+      IMAGE: zot.lab.ddupan.top/panxiao81/ai-gateway-keys:latest
     steps:
       - uses: actions/checkout@v7
         with:
@@ -55,6 +55,6 @@ jobs:
           export DOCKER_CONFIG
           DOCKER_CONFIG=$(mktemp -d)
           trap 'rm -rf -- "$DOCKER_CONFIG"' EXIT
-          printf '%s' "$SVID" | docker login zot-push.lab.ddupan.top --username zot --password-stdin >/dev/null
+          printf '%s' "$SVID" | docker login zot.lab.ddupan.top --username zot --password-stdin >/dev/null
           docker build -q -t "$IMAGE" .
           docker push -q "$IMAGE"
