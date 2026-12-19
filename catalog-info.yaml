@@ -1,0 +1,13 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: ai-gateway-keys
+  description: Web UI for the homelab AI gateway's API keys
+spec:
+  type: website
+  owner: user:default/panxiao81
+  lifecycle: production
+  system: ai
+  dependsOn:
+    - component:iam-login
+    - component:openbao
